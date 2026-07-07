@@ -1,0 +1,27 @@
+# .NET
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# VS Code
+.vscode/
+
+# Environment
+.env
+.env.*
+
+# Node
+node_modules/
+
+# Flutter
+.dart_tool/
+.packages
+build/
+
+# OS
+.DS_Store
+Thumbs.db
