@@ -8,6 +8,7 @@ public class MemoConfiguration : IEntityTypeConfiguration<MemoList>
     public void Configure(EntityTypeBuilder<MemoList> builder)
     {
         builder.ToTable("memo_list", "public");
+        // builder.ToView("MemoList");
 
         builder.HasKey(x => x.Id);
 
@@ -16,6 +17,11 @@ public class MemoConfiguration : IEntityTypeConfiguration<MemoList>
 
         builder.Property(x => x.Id).HasColumnName("id").ValueGeneratedOnAdd();
         builder.Property(x => x.Seq).HasColumnName("seq").ValueGeneratedOnAdd();
+
+        builder.Property(x => x.UserId)
+            .HasColumnName("userid")
+            .HasMaxLength(50)
+            .IsRequired();
 
         builder.Property(x => x.Seq)
             .HasColumnName("seq")
@@ -48,7 +54,7 @@ public class MemoConfiguration : IEntityTypeConfiguration<MemoList>
             .IsRequired();
 
         builder.Property(x => x.UpdatedAt)
-        .HasColumnName("updatedAt")
+        .HasColumnName("updated_at")
             .IsRequired();
     }
 }

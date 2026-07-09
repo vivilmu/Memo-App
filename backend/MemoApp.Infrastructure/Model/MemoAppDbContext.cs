@@ -17,6 +17,7 @@ namespace MemoApp.Infrastructure.Model
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.ApplyConfiguration(new UserConfiguration());
+            modelBuilder.ApplyConfiguration(new MemoConfiguration());
         }
 
         // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

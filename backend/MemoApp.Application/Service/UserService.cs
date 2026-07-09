@@ -98,17 +98,32 @@ public class UserService : IUserService
     public async Task<GeneralResponses> DeleteUserAsync (DeleteUsers request)
     {
         var existingUser = await _collection.searchUsers(request.Username);
-
-        await _collection.DeleteUsers(existingUser);
-        
-        return new GeneralResponses
+        if (existingUser != null)
         {
-             Status = true,
-                Message = "User Deleted.",
-                Data = new Dictionary<string, string>
-                {
-                    { "Username", request?.Username }
-                }
-        };
+            await _collection.DeleteUsers(existingUser);
+        
+            return new GeneralResponses
+            {
+                Status = true,
+                    Message = "User Deleted.",
+                    Data = new Dictionary<string, string>
+                    {
+                        { "Username", request?.Username }
+                    }
+            };
+        } else
+        {
+            return new GeneralResponses
+            {
+                Status = true,
+                    Message = "User Not Found.",
+                    Data = new Dictionary<string, string>
+                    {
+                        { "Username", request?.Username }
+                    }
+            };
+        }
+
+        
     }
 }

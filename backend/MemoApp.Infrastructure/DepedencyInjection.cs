@@ -20,6 +20,7 @@ namespace MemoApp.Infrastructure{
                 services.AddScoped<IUserRepository, UserRepository>();
                 services.AddScoped<IMemoRepository, MemoRepository>();
                 services.AddScoped<IUserService, UserService>();
+                services.AddScoped<IMemoService, MemoService>();
                 return services;
             }
             
